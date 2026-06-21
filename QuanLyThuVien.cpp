@@ -1,16 +1,12 @@
 #include "QuanLyThuVien.h"
 #include <iostream>
 using namespace std;
-
 QuanLyThuVien::QuanLyThuVien() {
     docFileSach();
     docFileSinhVien();
     docFilePhieuMuon();
 }
 
-// ==========================================
-// HELPER: GHI/ĐỌC CHUỖI
-// ==========================================
 void QuanLyThuVien::ghiString(ofstream& file, const string& str) {
     int length = str.size();
     file.write((char*)&length, sizeof(length));
@@ -20,14 +16,11 @@ void QuanLyThuVien::ghiString(ofstream& file, const string& str) {
 string QuanLyThuVien::docString(ifstream& file) {
     int len;
     file.read((char*)&len, sizeof(len));
-    string str(len, '\0');          // SỬA: '\0' thay vì ' '
+    string str(len, '\0');
     file.read(&str[0], len);
     return str;
 }
 
-// ==========================================
-// GHI/ĐỌC FILE SÁCH
-// ==========================================
 void QuanLyThuVien::ghiFileSach() {
     ofstream file("sach.dat", ios::binary);
 
@@ -65,9 +58,6 @@ void QuanLyThuVien::docFileSach() {
     file.close();
 }
 
-// ==========================================
-// GHI/ĐỌC FILE SINH VIÊN
-// ==========================================
 void QuanLyThuVien::ghiFileSinhVien() {
     ofstream file("sinhvien.dat", ios::binary);
 
@@ -99,9 +89,6 @@ void QuanLyThuVien::docFileSinhVien() {
     file.close();
 }
 
-// ==========================================
-// GHI/ĐỌC FILE PHIẾU MƯỢN
-// ==========================================
 void QuanLyThuVien::ghiFilePhieuMuon() {
     ofstream file("phieumuon.dat", ios::binary);
 
@@ -131,12 +118,9 @@ void QuanLyThuVien::docFilePhieuMuon() {
     file.close();
 }
 
-// ==========================================
-// CHỨC NĂNG SÁCH
-// ==========================================
 void QuanLyThuVien::themSach() {
     string ma, ten, tg, tl;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sach: "; getline(cin, ma);
 
     for (int i = 0; i < dsSach.size(); i++) {
@@ -156,7 +140,7 @@ void QuanLyThuVien::themSach() {
 
 void QuanLyThuVien::suaSach() {
     string ma;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sach can sua: "; getline(cin, ma);
 
     for (int i = 0; i < dsSach.size(); i++) {
@@ -178,32 +162,37 @@ void QuanLyThuVien::suaSach() {
 
 void QuanLyThuVien::xoaSach() {
     string ma;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sach can xoa: "; getline(cin, ma);
+
+    int viTriSach = -1;
+    for (int i = 0; i < dsSach.size(); i++) {
+        if (dsSach[i].getMasach() == ma) {
+            viTriSach = i;
+            break;
+        }
+    }
+
+    if (viTriSach == -1) {
+        cout << "Khong tim thay sach.\n";
+        return;
+    }
 
     for (int i = 0; i < dsPhieuMuon.size(); i++) {
         if (dsPhieuMuon[i].getMasach() == ma) {
-            cout << "Sach dang duoc muon. Khong the xoa.\n"; return;
-        }
-    }
-
-    for (int i = 0; i < dsSach.size(); i++) {
-        if (dsSach[i].getMasach() == ma) {
-            dsSach.erase(dsSach.begin() + i);
-            ghiFileSach();
-            cout << "Xoa sach thanh cong.\n";
+            cout << "Sach dang duoc muon. Khong the xoa.\n";
             return;
         }
     }
-    cout << "Khong tim thay sach.\n";
+
+    dsSach.erase(dsSach.begin() + viTriSach);
+    ghiFileSach();
+    cout << "Xoa sach thanh cong.\n";
 }
 
-// ==========================================
-// CHỨC NĂNG SINH VIÊN
-// ==========================================
 void QuanLyThuVien::themSinhVien() {
     string ma, ten, lop;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien: "; getline(cin, ma);
 
     for (int i = 0; i < dsSinhVien.size(); i++) {
@@ -222,7 +211,7 @@ void QuanLyThuVien::themSinhVien() {
 
 void QuanLyThuVien::suaSinhVien() {
     string ma;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien can sua: "; getline(cin, ma);
 
     for (int i = 0; i < dsSinhVien.size(); i++) {
@@ -242,32 +231,37 @@ void QuanLyThuVien::suaSinhVien() {
 
 void QuanLyThuVien::xoaSinhVien() {
     string ma;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien can xoa: "; getline(cin, ma);
+
+    int viTriSV = -1;
+    for (int i = 0; i < dsSinhVien.size(); i++) {
+        if (dsSinhVien[i].getMasv() == ma) {
+            viTriSV = i;
+            break;
+        }
+    }
+
+    if (viTriSV == -1) {
+        cout << "Khong tim thay sinh vien.\n";
+        return;
+    }
 
     for (int i = 0; i < dsPhieuMuon.size(); i++) {
         if (dsPhieuMuon[i].getMasv() == ma) {
-            cout << "Sinh vien dang muon sach. Khong the xoa.\n"; return;
-        }
-    }
-
-    for (int i = 0; i < dsSinhVien.size(); i++) {
-        if (dsSinhVien[i].getMasv() == ma) {
-            dsSinhVien.erase(dsSinhVien.begin() + i);
-            ghiFileSinhVien();
-            cout << "Xoa sinh vien thanh cong.\n";
+            cout << "Sinh vien dang muon sach. Khong the xoa.\n";
             return;
         }
     }
-    cout << "Khong tim thay sinh vien.\n";
+
+    dsSinhVien.erase(dsSinhVien.begin() + viTriSV);
+    ghiFileSinhVien();
+    cout << "Xoa sinh vien thanh cong.\n";
 }
 
-// ==========================================
-// MƯỢN / TRẢ SÁCH
-// ==========================================
 void QuanLyThuVien::muonSach() {
     string maSV, maSach;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien: "; getline(cin, maSV);
 
     bool svTonTai = false;
@@ -296,7 +290,7 @@ void QuanLyThuVien::muonSach() {
 
 void QuanLyThuVien::traSach() {
     string maSV, maSach;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien: "; getline(cin, maSV);
     cout << "Nhap ma sach: ";      getline(cin, maSach);
 
@@ -317,9 +311,6 @@ void QuanLyThuVien::traSach() {
     cout << "Khong tim thay phieu muon.\n";
 }
 
-// ==========================================
-// LIỆT KÊ
-// ==========================================
 void QuanLyThuVien::lietKeSach() {
     if (dsSach.empty()) { cout << "Thu vien chua co sach.\n"; return; }
     for (int i = 0; i < dsSach.size(); i++) {
@@ -331,7 +322,7 @@ void QuanLyThuVien::lietKeSach() {
 
 void QuanLyThuVien::lietKeSachMuonCuaSV() {
     string maSV;
-    cin.ignore(1000, '\n');                             // SỬA
+    cin.ignore(1000, '\n');
     cout << "Nhap ma sinh vien: "; getline(cin, maSV);
 
     int count = 0;
