@@ -12,8 +12,8 @@ int main() {
         cout << "2.  Sua sach (theo ma)" << endl;
         cout << "3.  Xoa sach (theo ma)" << endl;
         cout << "4.  Them sinh vien" << endl;
-        cout << "5.  Sua sinh vien (theo ma)" << endl;
-        cout << "6.  Xoa sinh vien (theo ma)" << endl;
+        cout << "5.  Sua sinh vien (theo masv)" << endl;
+        cout << "6.  Xoa sinh vien (theo masv)" << endl;
         cout << "7.  Muon sach" << endl;
         cout << "8.  Tra sach" << endl;
         cout << "9.  Liet ke toan bo sach" << endl;
@@ -29,7 +29,7 @@ int main() {
             cout << "Nhap sai kieu du lieu. Vui long nhap so!\n";
             continue;
         }
-        cin.ignore();
+        // KHÔNG cin.ignore() ở đây — để '\n' lại cho các hàm tự xử lý
 
         switch (luachon) {
             case 1:  ql.themSach();             break;
